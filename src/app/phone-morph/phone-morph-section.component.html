@@ -1,0 +1,26 @@
+<section #sectionRef class="phone-morph-section">
+  <div class="sticky-scene">
+    <app-phone-scene
+      [progress]="progress"
+      [phonePhase]="phonePhase"
+      [takeoverPhase]="takeoverPhase">
+    </app-phone-scene>
+
+    <app-liquid-reveal
+      [liquidPhase]="liquidPhase">
+    </app-liquid-reveal>
+
+    <app-brand-lockup
+      [brandAppearPhase]="brandAppearPhase"
+      [browserPhase]="browserPhase">
+    </app-brand-lockup>
+
+    <app-browser-window
+      [progress]="progress"
+      [browserPhase]="browserPhase"
+      [browserFullscreenPhase]="browserFullscreenPhase"
+      [browserContentPhase]="browserContentPhase"
+      (navigateToSection)="jumpToSection($event)">
+    </app-browser-window>
+  </div>
+</section>

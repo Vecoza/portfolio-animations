@@ -1,0 +1,66 @@
+<section class="like-section">
+  <div class="like-surface">
+    <div class="top-copy" *ngIf="likes < 100; else successState">
+      <p class="like-kicker">A little interaction</p>
+
+      <h2 class="like-title">
+        {{ currentTitlePrefix }}
+        <span class="accent">{{ currentTitleAccent }}</span>
+      </h2>
+
+      <p class="like-text">
+        {{ currentDescription }}
+      </p>
+    </div>
+
+    <ng-template #successState>
+      <div class="top-copy success">
+        <p class="like-kicker">You did it</p>
+
+        <h2 class="like-title">
+          Wow, you made it to the end.
+          <span class="accent">Thanks a million!</span>
+        </h2>
+
+        <p class="like-text">
+          Your support means a lot. Since you made it this far, now we can talk
+          about building something great together.
+        </p>
+
+        <div class="success-actions">
+          <a class="primary-btn secondary" [href]="mailToHref">
+            Let’s get serious now
+          </a>
+        </div>
+      </div>
+    </ng-template>
+
+    <div class="like-card">
+      <button
+        class="heart-button"
+        type="button"
+        [class.done]="likes >= 100"
+        (click)="addLike()">
+        <div class="heart-shape">
+          <div
+            class="heart-fill"
+            [style.clipPath]="heartFillClipPath">
+          </div>
+        </div>
+      </button>
+
+      <div class="like-count-wrap">
+        <span class="like-count">{{ likes }}</span>
+        <span class="like-label">likes</span>
+      </div>
+
+      <p class="like-helper" *ngIf="likes < 100">
+        Click {{ 100 - likes }} more time{{ 100 - likes === 1 ? '' : 's' }}
+      </p>
+
+      <p class="like-helper done-text" *ngIf="likes >= 100">
+        We made it
+      </p>
+    </div>
+  </div>
+</section>

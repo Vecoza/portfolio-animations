@@ -1,0 +1,117 @@
+<div
+  class="browser-shell"
+  [style.opacity]="browserOpacity"
+  [style.transform]="browserTransform"
+  [style.width]="browserWidth"
+  [style.height]="browserHeight"
+  [style.left]="browserLeft"
+  [style.bottom]="browserBottom"
+  [style.borderRadius]="browserRadius"
+  [style.boxShadow]="browserShadow"
+>
+  <div class="browser-topbar">
+    <div class="browser-controls">
+      <span class="dot red"></span>
+      <span class="dot yellow"></span>
+      <span class="dot green"></span>
+    </div>
+
+    <div class="browser-nav">
+      <span class="nav-arrow">‹</span>
+      <span class="nav-arrow">›</span>
+    </div>
+
+    <div class="browser-address">vedransunjic.com</div>
+
+    <div class="browser-actions">
+      <span>↻</span>
+      <span>＋</span>
+      <span>⧉</span>
+    </div>
+  </div>
+
+  <div class="browser-body">
+    <div class="tech-cloud" [style.opacity]="techCloudOpacity">
+      <div
+        class="tech-badge"
+        *ngFor="let badge of techBadges"
+        [style.left.%]="badge.x"
+        [style.top.%]="badge.y"
+        [style.width.px]="badge.size"
+        [style.height.px]="badge.size"
+        [style.transitionDelay.ms]="badge.delay"
+        [style.transform]="techBadgeTransform(badge)"
+      >
+        <i [class]="badge.iconClass"></i>
+      </div>
+    </div>
+
+    <div
+      class="browser-main-content"
+      [style.opacity]="mainContentOpacity"
+      [style.transform]="mainContentTransform"
+    >
+      <div
+        class="browser-scroll-content"
+        [style.transform]="browserContentTransform"
+      >
+        <section class="browser-hero">
+          <button class="hero-avatar" type="button">
+            <div class="hero-avatar-inner">VŠ</div>
+          </button>
+
+          <div class="hero-copy">
+            <p class="hero-kicker">Designing digital experiences</p>
+            <h3>Creative developer portfolio</h3>
+            <p class="hero-text">
+              Motion, interaction, and front-end systems that feel clean,
+              polished, and alive.
+            </p>
+
+            <div class="hero-buttons">
+              <button class="view-work" (click)="requestSection('projects')">
+                View work
+              </button>
+
+              <button class="about-me" (click)="requestSection('about')">
+                About me
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section #sentenceSectionRef class="sentence-section">
+          <div class="sentence-copy">
+            <p class="sentence-kicker">Creative developer</p>
+
+            <h2 class="sentence-title single-line">
+              I build websites that feel
+              <span class="word-slot">
+                <span class="word-stack" [style.transform]="wordStackTransform">
+                  <span class="word">alive</span>
+                  <span class="word">smooth</span>
+                  <span class="word">premium</span>
+                  <span class="word">playful</span>
+                  <span class="word">magnetic</span>
+                  <span class="word">alive</span>
+                  <span class="word">smooth</span>
+                  <span class="word">premium</span>
+                  <span class="word">playful</span>
+                </span>
+              </span>
+            </h2>
+            <p class="sentence-text">
+              Scroll-driven storytelling, motion systems, and front-end
+              experiences that turn interfaces into something memorable.
+            </p>
+          </div>
+        </section>
+
+        <app-projects-showcase></app-projects-showcase>
+        <app-about-flow></app-about-flow>
+        <app-browser-like-section></app-browser-like-section>
+        <app-footer-note></app-footer-note>
+      </div>
+    </div>
+  </div>
+</div>

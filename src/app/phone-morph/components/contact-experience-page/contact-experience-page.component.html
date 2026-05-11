@@ -1,0 +1,65 @@
+<div class="page">
+  <audio #audioRef preload="auto">
+    <source src="assets/audio/funny-contact.mp3" type="audio/mpeg" />
+  </audio>
+
+  <button class="back-btn" type="button" (click)="goBack()">
+    ← Back
+  </button>
+
+  <div class="content-shell">
+    <div class="content">
+      <div class="card">
+        <p class="eyebrow">Contact experience</p>
+
+        <h2 class="headline">
+          Did my code
+          <br />
+          turn you on?
+        </h2>
+
+        <p class="subline">
+          &lt; let’s build your dream site /&gt;
+        </p>
+
+        <div class="form-grid">
+          <input
+            [(ngModel)]="form.name"
+            type="text"
+            placeholder="Your name"
+          />
+
+          <input
+            [(ngModel)]="form.email"
+            type="email"
+            placeholder="Your email"
+          />
+
+          <input
+            [(ngModel)]="form.company"
+            type="text"
+            placeholder="Company / brand"
+          />
+
+          <input
+            [(ngModel)]="form.subject"
+            type="text"
+            placeholder="Subject"
+          />
+
+          <textarea
+            [(ngModel)]="form.message"
+            rows="6"
+            placeholder="Tell me what you want to build">
+          </textarea>
+        </div>
+
+        <div class="actions">
+          <button class="submit-btn" type="button" (click)="submit()">
+            Let’s connect
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

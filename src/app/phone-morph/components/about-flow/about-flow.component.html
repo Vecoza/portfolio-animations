@@ -1,0 +1,67 @@
+<section id="about" #sectionRef class="about-flow-section">
+  <div class="about-flow-grid">
+    <aside class="about-identity">
+      <div class="identity-card">
+        <p class="identity-kicker">About me</p>
+
+        <h3 class="identity-name">Vedran Šunjić</h3>
+        <p class="identity-role">Frontend-focused Software Developer</p>
+        <p class="identity-location">Sarajevo, Bosnia & Herzegovina</p>
+
+        <div class="identity-badge-wrap">
+          <span class="identity-badge">{{ activeStep.badge }}</span>
+        </div>
+
+        <div class="identity-stat">
+          <span class="identity-stat-value">{{ activeStep.statValue }}</span>
+          <span class="identity-stat-label">{{ activeStep.statLabel }}</span>
+        </div>
+
+        <div class="identity-mini-panels">
+          <div class="mini-panel" [class.active]="activeIndex === 0"><span>UI</span></div>
+          <div class="mini-panel" [class.active]="activeIndex === 1"><span>APIs</span></div>
+          <div class="mini-panel" [class.active]="activeIndex === 2"><span>Systems</span></div>
+          <div class="mini-panel" [class.active]="activeIndex === 3"><span>Growth</span></div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="about-story">
+      <div class="story-progress">
+        <div class="story-progress-track"></div>
+        <div class="story-progress-fill" [style.height.%]="progressPercent"></div>
+      </div>
+
+      <article
+        class="story-step"
+        *ngFor="let step of steps; let i = index"
+        [class.active]="i === activeIndex">
+        <p class="story-eyebrow">{{ step.eyebrow }}</p>
+        <h2 class="story-title">{{ step.title }}</h2>
+        <p class="story-body">{{ step.body }}</p>
+      </article>
+
+      <div class="about-actions">
+        <a class="about-btn primary" href="assets/CV_Vedran_Sunjic.pdf" download>
+          Download CV
+        </a>
+
+        <a
+          class="about-btn"
+          href="https://github.com/Vecoza"
+          target="_blank"
+          rel="noopener noreferrer">
+          GitHub ↗
+        </a>
+
+        <a
+          class="about-btn"
+          href="https://www.linkedin.com/in/vedran-sunjic/"
+          target="_blank"
+          rel="noopener noreferrer">
+          LinkedIn ↗
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

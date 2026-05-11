@@ -1,0 +1,144 @@
+<section id="projects" #sectionRef class="projects-showcase-section">
+  <div class="projects-shell">
+    <div class="section-header">
+      <p class="section-kicker">Experience & selected work</p>
+      <h2 class="section-title">
+        From <span>experience</span>
+        to product
+      </h2>
+    </div>
+
+    <div class="projects-layout">
+      <div class="project-copy">
+        <p class="project-index">{{ displayIndex }}</p>
+        <p class="project-subtitle">{{ activeItem.subtitle }}</p>
+
+        <h3 class="project-title">{{ activeItem.title }}</h3>
+
+        <p class="project-description">
+          {{ activeItem.shortDescription }}
+        </p>
+
+        <div class="tech-list">
+          <span class="tech-pill" *ngFor="let tech of activeItem.technologies">
+            {{ tech }}
+          </span>
+        </div>
+
+        <div class="project-actions">
+          <button
+            class="details-button"
+            type="button"
+            (click)="openItem(activeItem)">
+            View project details
+          </button>
+
+          <button
+            class="next-button"
+            type="button"
+            (click)="nextProject()"
+            aria-label="Next project">
+            ↓ Next project
+          </button>
+
+          <a
+            class="github-button"
+            [href]="activeItem.githubUrl"
+            target="_blank"
+            rel="noopener noreferrer">
+            GitHub ↗
+          </a>
+        </div>
+      </div>
+
+      <div #visualRef class="project-visual">
+        <ng-container *ngIf="activeItem.kind === 'hybrid'; else projectGallery">
+          <div class="hybrid-card">
+            <div class="hybrid-top">
+              <p class="hybrid-kicker">Internship connected to product work</p>
+              <h4>ZenDev × ZenFood</h4>
+            </div>
+
+            <div class="hybrid-grid">
+              <div class="hybrid-block">
+                <p class="hybrid-label">ZenDev</p>
+                <p class="hybrid-text">
+                  Full-stack internship experience with Angular and .NET Core,
+                  working on real-world features, APIs, databases, debugging,
+                  code reviews, and maintainable architecture.
+                </p>
+              </div>
+
+              <div class="hybrid-block">
+                <p class="hybrid-label">ZenFood</p>
+                <p class="hybrid-text">
+                  Real-time group food ordering system built with Angular,
+                  .NET Core, SignalR, JWT, Google OAuth, and a responsive UI.
+                </p>
+              </div>
+            </div>
+
+            <div class="hybrid-panels">
+              <div class="hybrid-panel">Angular</div>
+              <div class="hybrid-panel">.NET Core</div>
+              <div class="hybrid-panel">SignalR</div>
+              <div class="hybrid-panel">REST APIs</div>
+            </div>
+          </div>
+        </ng-container>
+
+        <ng-template #projectGallery>
+          <div class="image-stack">
+            <div
+              class="image-card"
+              *ngFor="let image of activeImages; let i = index"
+              [style.transform]="getImageTransform(i)"
+              [style.opacity]="getImageOpacity(i)"
+              [style.zIndex]="getImageZIndex(i)">
+              <div class="image-placeholder image-real" [class.phone-frame]="activeItem.id === 'roomwise'">
+                <img
+                  [src]="image"
+                  [alt]="activeItem.title + ' image ' + (i + 1)"
+                  [class.phone-shot]="activeItem.id === 'roomwise'" />
+              </div>
+            </div>
+          </div>
+        </ng-template>
+      </div>
+    </div>
+
+    <div class="project-progress">
+      <button
+        type="button"
+        class="progress-dot"
+        *ngFor="let item of items; let i = index"
+        [class.active]="i === activeIndex"
+        (click)="setActiveIndex(i)"
+        [attr.aria-label]="'Open ' + item.title">
+      </button>
+    </div>
+  </div>
+</section>
+
+<dialog #detailsDialog class="project-dialog">
+  <button class="modal-close" type="button" (click)="closeItem()">×</button>
+
+  <p class="section-kicker">More information</p>
+  <h3 class="modal-title">{{ selectedItem?.title }}</h3>
+  <p class="modal-subtitle">{{ selectedItem?.subtitle }}</p>
+  <p class="modal-description">{{ selectedItem?.fullDescription }}</p>
+
+  <div class="tech-list">
+    <span class="tech-pill" *ngFor="let tech of selectedItem?.technologies">
+      {{ tech }}
+    </span>
+  </div>
+
+  <a
+    class="github-button"
+    [href]="selectedItem?.githubUrl || 'https://github.com/Vecoza'"
+    target="_blank"
+    rel="noopener noreferrer">
+    Open GitHub ↗
+  </a>
+</dialog>

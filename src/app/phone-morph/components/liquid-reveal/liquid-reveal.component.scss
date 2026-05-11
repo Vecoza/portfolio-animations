@@ -1,0 +1,19 @@
+:host {
+  position: absolute;
+  inset: 0;
+  display: block;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.white-liquid {
+  position: absolute;
+  inset: 0;
+  background: #ffffff;
+  will-change: opacity, transform;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  filter: blur(8px);
+}

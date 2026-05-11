@@ -1,0 +1,102 @@
+<div
+  class="scene-bg"
+  [style.opacity]="sceneBgOpacity"
+  [style.transform]="sceneBgTransform">
+</div>
+
+<div
+  class="intro-copy"
+  [style.opacity]="introOpacity"
+  [style.transform]="introTransform">
+
+  <div
+    class="hello-wrap"
+    [style.opacity]="helloOpacity"
+    [style.transform]="helloTransform">
+    <img
+      class="hello-image"
+      src="assets/hello-script.png"
+      alt="hello" />
+  </div>
+
+  <p
+    class="decision-line"
+    [style.opacity]="decisionOpacity"
+    [style.transform]="decisionTransform">
+    I'm Vedran.<br>
+    A full-stack developer with a frontend mindset,<br>
+    crafting modern, intuitive web experiences.
+  </p>
+</div>
+
+<div
+  class="phone-wrap"
+  [style.opacity]="phoneIntroOpacity"
+  [style.transform]="phoneTransform">
+
+  <div
+    class="phone-shadow"
+    [style.opacity]="phoneChromeOpacity">
+  </div>
+
+  <div class="phone-device">
+    <div
+      class="phone-shell"
+      [style.opacity]="phoneChromeOpacity">
+    </div>
+
+    <div
+      class="phone-notch"
+      [style.opacity]="phoneChromeOpacity">
+    </div>
+
+    <div class="phone-screen">
+      <div
+        class="screen-bg"
+        [style.transform]="screenBgTransform">
+      </div>
+
+      <div
+        class="screen-content"
+        [style.opacity]="screenMessageOpacity"
+        [style.transform]="screenMessageTransform">
+
+        <div class="ios-banner">
+          <div class="ios-banner-top">
+            <div class="ios-banner-left">
+              <div class="ios-app-icon">
+                <span class="ios-app-icon-dot"></span>
+              </div>
+
+              <div class="ios-banner-meta">
+                <span class="ios-app-name">Vedran Portfolio</span>
+                <span class="ios-app-category">Intro</span>
+              </div>
+            </div>
+
+            <span class="ios-banner-time">now</span>
+          </div>
+
+          <p class="ios-banner-text">
+            Your brain makes ~35,000 decisions daily, so why not make this one easy and keep scrolling 👀.
+          </p>
+        </div>
+      </div>
+
+      <div class="screen-glow"></div>
+    </div>
+  </div>
+</div>
+
+<div
+  class="scroll-prompt"
+  [style.opacity]="scrollPromptOpacity"
+  [style.transform]="scrollPromptTransform">
+  <p class="scroll-title">Scroll for experience</p>
+
+  <div class="chevron-flow" aria-hidden="true">
+    <span class="chevron chevron-1"></span>
+    <span class="chevron chevron-2"></span>
+    <span class="chevron chevron-3"></span>
+  </div>
+</div>

@@ -1,0 +1,25 @@
+:host {
+  display: block;
+}
+
+.phone-morph-section {
+  position: relative;
+  height: 3000vh;
+  background: #08080e;
+  overflow: clip;
+}
+
+.sticky-scene {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  isolation: isolate;
+  background: #08080e;
+}
+
+@media (max-width: 900px) {
+  .phone-morph-section {
+    height: 3200vh;
+  }
+}
